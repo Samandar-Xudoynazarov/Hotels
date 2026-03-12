@@ -1,0 +1,192 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --hilton-blue: #003580;
+  --hilton-gold: #C5A028;
+  --hilton-light: #e8f0fe;
+  --hero-bg: linear-gradient(120deg, rgba(255,255,255,0.23), rgba(200,240,255,0.24)), url('/images/tashkent.avif') center/cover no-repeat;
+}
+
+/* Hero section background */
+.hero-section {
+  background: var(--hero-bg);
+  background-size: cover !important;
+  background-position: center !important;
+  transition: background 0.7s ease;
+}
+
+/* Dark mode */
+.dark body {
+  background: #0a0f1e;
+  color: #e8eaf6;
+}
+.dark .glass-card {
+  background: rgba(0, 20, 60, 0.85) !important;
+  border-color: rgba(197, 160, 40, 0.25) !important;
+  color: #e8eaf6;
+}
+.dark .navbar-glass {
+  background: rgba(0, 10, 40, 0.95) !important;
+}
+.dark .location-card {
+  background: rgba(0, 30, 80, 0.7) !important;
+  border-color: rgba(255,255,255,0.1) !important;
+  color: #e8eaf6 !important;
+}
+.dark .location-card:hover,
+.dark .location-card.active {
+  border-color: var(--hilton-gold) !important;
+  background: rgba(0, 53, 128, 0.85) !important;
+}
+
+/* Glass card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 53, 128, 0.12);
+  border-radius: 18px;
+  box-shadow: 0 8px 40px rgba(0,53,128,0.10);
+  transition: all 0.3s ease;
+}
+
+/* Navbar */
+.navbar-glass {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0, 53, 128, 0.10);
+  box-shadow: 0 2px 20px rgba(0,53,128,0.08);
+}
+
+/* Location cards */
+.location-card {
+  background: rgba(255,255,255,0.75);
+  border: 2px solid rgba(0, 53, 128, 0.15);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(10px);
+}
+.location-card:hover {
+  border-color: var(--hilton-blue);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 53, 128, 0.2);
+}
+.location-card.active {
+  border-color: var(--hilton-gold) !important;
+  background: rgba(0, 53, 128, 0.08) !important;
+  box-shadow: 0 4px 20px rgba(197, 160, 40, 0.25);
+}
+
+/* Location section hidden */
+.location-section.hidden {
+  display: none;
+}
+
+/* Chat messages */
+.message-user {
+  background: var(--hilton-blue);
+  color: #fff;
+  border-radius: 18px 18px 4px 18px;
+  margin-left: auto;
+  max-width: 80%;
+}
+.message-bot {
+  background: #f0f4ff;
+  color: #1a2540;
+  border-radius: 18px 18px 18px 4px;
+  margin-right: auto;
+  max-width: 85%;
+  border: 1px solid rgba(0, 53, 128, 0.1);
+}
+.dark .message-bot {
+  background: rgba(0, 40, 100, 0.5);
+  color: #e0e8ff;
+  border-color: rgba(197, 160, 40, 0.2);
+}
+.message-error {
+  background: #fff0f0;
+  color: #c0392b;
+  border-radius: 18px;
+  margin-right: auto;
+  max-width: 85%;
+  border: 1px solid rgba(192, 57, 43, 0.2);
+}
+
+/* Chat input */
+.chat-input {
+  background: rgba(255,255,255,0.9);
+  border: 1.5px solid rgba(0, 53, 128, 0.15);
+  border-radius: 12px;
+  transition: border-color 0.2s ease;
+}
+.chat-input:focus {
+  outline: none;
+  border-color: var(--hilton-blue);
+  box-shadow: 0 0 0 3px rgba(0, 53, 128, 0.1);
+}
+.dark .chat-input {
+  background: rgba(0, 20, 60, 0.8);
+  border-color: rgba(197, 160, 40, 0.25);
+  color: #e0e8ff;
+}
+
+/* AI modal overlay */
+.ai-modal-overlay {
+  background: rgba(0, 10, 30, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+/* Typing dots animation */
+.typing-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--hilton-blue);
+  animation: typing-bounce 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typing-bounce {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* Hilton gold button */
+.btn-gold {
+  background: linear-gradient(135deg, #C5A028, #e8c547);
+  color: #1a1200;
+  font-weight: 700;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 15px rgba(197, 160, 40, 0.3);
+}
+.btn-gold:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(197, 160, 40, 0.45);
+}
+
+/* Hilton blue button */
+.btn-blue {
+  background: linear-gradient(135deg, #003580, #0050c8);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+.btn-blue:hover {
+  background: linear-gradient(135deg, #00286a, #003eb0);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(0, 53, 128, 0.35);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0, 53, 128, 0.3); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0, 53, 128, 0.6); }
+
+/* Smooth transitions */
+* { transition-property: background-color, border-color, color; transition-duration: 0.2s; }
